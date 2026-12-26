@@ -7,7 +7,7 @@ def get_tools():
         {
             "excel": {
               "command": "uvx",
-              "args": ["--index-url", "https://pypi.tuna.tsinghua.edu.cn/simple", "excel-mcp-server", "stdio"],
+              "args": ["--index-url", "https://mirrors.aliyun.com/pypi/simple/", "excel-mcp-server", "stdio"],
               "transport": "stdio",
             }
         },

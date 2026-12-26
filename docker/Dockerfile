@@ -4,15 +4,15 @@ FROM langchain/langgraph-api:3.11
 ADD . /deps/outer-all_agent_study/src
 # 安装依赖
 # ！！1. 安装requirements.txt中的依赖
-RUN pip install -r /deps/outer-all_agent_study/src/requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple/
+RUN pip install -r /deps/outer-all_agent_study/src/requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
 
 # ！！2. 装pdf引擎
 # 设置非交互式安装
 ENV DEBIAN_FRONTEND=noninteractive
 
 # 使用清华大学镜像源加速（如果在中国）
-RUN sed -i 's/archive.ubuntu.com/mirrors.tuna.tsinghua.edu.cn/g' /etc/apt/sources.list || \
-    sed -i 's/deb.debian.org/mirrors.tuna.tsinghua.edu.cn/g' /etc/apt/sources.list || true
+RUN sed -i 's/archive.ubuntu.com/mirrors.aliyun.com/g' /etc/apt/sources.list || \
+    sed -i 's/deb.debian.org/mirrors.aliyun.com/g' /etc/apt/sources.list || true
 
 # 安装基础包和XeLaTeX
 # 时间太慢, 分层安装

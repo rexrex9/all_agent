@@ -1,4 +1,4 @@
-# 传智星通用智能体平台
+# 骰子智能体
 
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
@@ -7,17 +7,17 @@
 
 
 
-![main](assets/main2.png)
+![main](assets/main.png)
 
 
 
-传智星通用智能体通用智能体是一个功能强大、开箱即用的通用智能代理系统，基于最新的AI技术栈构建。
+骰子智能体是一个功能强大、开箱即用的通用智能代理系统，基于最新的AI技术栈构建。
 
 
 
 ### 项目说明
 
-本项目基于 **Langchain 1.0** 框架开发，旨在帮助开发者快速理解和搭建通用Agent平台。项目完全开源，既可用于学习研究，也可直接拿去商用。
+本项目基于 **LangChain 1.0** 框架开发，旨在帮助开发者快速理解和搭建通用Agent平台。项目完全开源，既可用于学习研究，也可直接拿去商用。
 
 ### 适用场景
 
@@ -91,15 +91,15 @@
 cd docker
 cp .env.example .env
 ```
-2. 填写.env文件中其中这几项([.env.example(英文版)](docker/.env.example)或[.env.example.zh(中文版)](docker/.env.example.zh)文件有更详细说明)
+2. 填写 .env 文件中的以下几项([.env.example(英文版)](docker/.env.example)或[.env.example.zh(中文版)](docker/.env.example.zh)文件有更详细说明)
 
-   - OPENAI_API_KEY：SiliconFlow API 密钥 (必需)，用于访问硅基流动的AI模型服务，有免费额度, 获取地址: https://cloud.siliconflow.cn/i/FVis58aF
+   - OPENAI_API_KEY：SiliconFlow API 密钥（必需），用于访问硅基流动的 AI 模型服务，有免费额度，获取地址：https://cloud.siliconflow.cn/i/FVis58aF
 
-   - LANGSMITH_API_KEY ：LangSmith API 密钥 (必需),用于LangChain的追踪和监控功能, 免费注册地址: https://www.langsmith.com/
+   - LANGSMITH_API_KEY：LangSmith API 密钥（必需），用于 LangChain 的追踪和监控功能，免费注册地址：https://www.langsmith.com/
 
-   - TAVILY_SEARCH_KEY：Tavily 搜索 API 密钥 (可选), 如果设置此密钥，将启用联网搜索功能, 免费注册地址: https://tavily.com/
+   - TAVILY_SEARCH_KEY：Tavily 搜索 API 密钥（可选），如果设置此密钥，将启用联网搜索功能，免费注册地址：https://tavily.com/
 
-   - HOST_IP ：服务器绑定的网络接口IP(必须), 需要外部可访问的IP地址也可是域名, 如无公网接口，则填写本地内网IP, 不可填写localhost或127.0.0.1
+   - HOST_IP：服务器绑定的网络接口 IP（必需），需要外部可访问的 IP 地址或域名，如无公网接口，则填写本地内网 IP，不可填写 localhost 或 127.0.0.1
 
 3. 启动docker容器
 ```shell
@@ -114,8 +114,8 @@ docker compose -f docker-compose.build.yml up --build  -d
 
    服务启动成功后，在浏览器中访问：
 
-   - http://你的HOST_IP:3000   		 （前端操作界面）
-   - http://你的HOST_IP:8000/docs   （后端接口文档)
+   - http://你的HOST_IP:3000      （前端操作界面）
+   - http://你的HOST_IP:8000/docs （后端接口文档）
 
 ## 技术栈
 
@@ -128,7 +128,7 @@ docker compose -f docker-compose.build.yml up --build  -d
   - **LangChain v1.0** - AI应用开发框架
   - **LangGraph** - 工作流编排
   - **LangSmith** - AI应用可观测性平台，提供追踪、评估和监控
-  - **DeepAgent** - langchain生态下的深度Agent
+  - **DeepAgent** - LangChain 生态下的深度 Agent
   - **Agent-Chat-UI** - 现成的前端用户界面 
 - **PostgreSQL** - 关系型数据库，存储应用数据和用户配置
 - **MinIO** - 高性能对象存储服务，用于文件管理和存储
@@ -140,7 +140,7 @@ docker compose -f docker-compose.build.yml up --build  -d
 
 ## 目录结构
 
-```python
+```text
 ├── base/              # 基础配置
 ├── conn/              # 连接层（LLM、存储等）
 ├── content/           # 核心功能实现
@@ -149,20 +149,20 @@ docker compose -f docker-compose.build.yml up --build  -d
 │   ├── mytools/       # 自定义工具
 │   ├── others/        # 其他功能
 │   ├── skills/        # 初始的技能目录
-│   ├── sub_agents/    # 子代理
+│   ├── subagents/     # 子代理
 │   └── utils/         # 工具函数
 ├── sub_projects/      # 子项目
 │   ├── agent-chat-ui/ # 前端用户界面
-│   └── ppt-mcp/       # PPT 内容处理服务
+│   └── pptx-mcp/      # PPT 内容处理服务
 ├── docker/            # Docker 配置
-├── assits/            # 一些附件(与项目工程无关)
+├── assets/            # 一些附件(与项目工程无关)
 ├── study/             # 学习相关内容(与项目工程无关)
 └── utils/             # 通用工具
 ```
 
 
 
-## FQA
+## FAQ
 
 **Q: 为什么必须填写HOST_IP，不能用localhost？**
 A: 因为前后端在不同的Docker容器中运行，使用localhost会导致前端无法正确访问后端API。
@@ -193,7 +193,7 @@ A: 停止：`docker compose down`，重启：`docker compose restart`
 
 - 增加音视频能力
 
-- 支持更灵活的配置模型
+- 支持更灵活的模型配置
 
 - 优化用户界面体验
 
@@ -217,7 +217,7 @@ A: 停止：`docker compose down`，重启：`docker compose restart`
 - **Agent Chat UI** - [langchain-ai/agent-chat-ui: 🦜💬 Web app for interacting with any LangGraph agent (PY & TS) via a chat interface.](https://github.com/langchain-ai/agent-chat-ui)
 - **pptx-mcp** - [samos123/pptx-mcp: Create Slides with a simple MCP server using Python PPTX library](https://github.com/samos123/pptx-mcp)
 - **excel-mcp-server** - [haris-musa/excel-mcp-server: A Model Context Protocol server for Excel file manipulation](https://github.com/haris-musa/excel-mcp-server)
-- **martitdown** - [microsoft/markitdown: Python tool for converting files and office documents to Markdown.](https://github.com/microsoft/markitdown)
+- **markitdown** - [microsoft/markitdown: Python tool for converting files and office documents to Markdown.](https://github.com/microsoft/markitdown)
 
 感谢以上项目作者的开源贡献，为社区提供了优质的技术方案。
 

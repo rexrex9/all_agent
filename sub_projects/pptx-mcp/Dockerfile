@@ -14,5 +14,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 COPY . .
-RUN pip install --no-cache-dir -e . -i https://pypi.tuna.tsinghua.edu.cn/simple
+RUN pip install --no-cache-dir -e . -i https://mirrors.aliyun.com/pypi/simple/
 CMD ["python", "server.py"]

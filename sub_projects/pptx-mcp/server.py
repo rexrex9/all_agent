@@ -15,7 +15,11 @@ from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
 from pptx.dml.color import RGBColor # <-- Add RGBColor
 from pptx.shapes.base import BaseShape
 
-from fastmcp import FastMCP, Image, Context
+from fastmcp import FastMCP, Context
+try:
+    from fastmcp import Image
+except ImportError:
+    from fastmcp.utilities.types import Image
 from fastmcp.resources import FileResource
 from dotenv import load_dotenv
 from starlette.responses import JSONResponse # 增加为了自定义路由返回
@@ -42,7 +46,6 @@ PORT = int(os.environ.get("PORT", "8000"))
 
 mcp = FastMCP(
     "PowerPoint Creator 📊 (with Image Rendering)",
-    dependencies=["python-pptx", "pillow"] # Added pillow dependency for Image helper
 )
 
 # --- Helper Functions ---

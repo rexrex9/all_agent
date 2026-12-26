@@ -3,6 +3,7 @@ import "./globals.css";
 import { Inter } from "next/font/google";
 import React from "react";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { APP_CONFIG } from "@/config";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -11,8 +12,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Agent Chat",
-  description: "Agent Chat UX by LangChain",
+  title: APP_CONFIG.name,
+  description: "骰子智能体 - 通用智能体平台",
+  icons: {
+    icon: "/dice.svg",
+  },
 };
 
 export default function RootLayout({

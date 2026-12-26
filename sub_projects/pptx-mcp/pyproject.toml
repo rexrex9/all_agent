@@ -5,7 +5,7 @@ description = "Create Slides with a simple Python MCP server using Python PPTX l
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "fastmcp>=2.2.0",
+    "fastmcp>=2.2.0,<3",
     "numpy>=2.2.5",
     "pillow>=11.2.1",
     "python-pptx>=1.0.2",

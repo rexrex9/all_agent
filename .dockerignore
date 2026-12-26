@@ -1,0 +1,50 @@
+# Git
+.git/
+.gitignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Virtual environments & secrets
+venv/
+env/
+.venv/
+.env
+*.env
+.env.*
+docker/.env
+docker/.env.*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Tests & docs/examples
+tests/
+agent_examples/
+study/
+assets/
+
+# Lock files
+uv.lock
+
+# Other
+.dockerignore
+Dockerfile
+LICENSE
+README.md
+.python-version
+sub_projects/
+.langgraph_api/

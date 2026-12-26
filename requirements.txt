@@ -1,8 +1,8 @@
 langchain
 langchain_openai
 langgraph-cli
-dotenv
-deepagents
+python-dotenv
+deepagents==0.4.11
 minio
 markitdown[all]
 pypandoc

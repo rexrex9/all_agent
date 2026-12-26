@@ -59,6 +59,9 @@ services:
   ppt-mcp:
     image: rexrex9/allagent-ppt-mcp:v0.1
     container_name: allagent-ppt-mcp
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "4810"
     volumes:
       - agent_files:/agent_files
     healthcheck:

@@ -62,6 +62,9 @@ services:
     build:
       context: ../sub_projects/pptx-mcp
       dockerfile: Dockerfile
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "4810"
     volumes:
       - agent_files:/agent_files
     healthcheck:
